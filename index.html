@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen Ormawa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .alert-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert-box.show {
+            display: block;
+        }
+
+        .alert-box h3 {
+            color: #856404;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        .alert-box p {
+            color: #856404;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+
+        .tabs {
+            background: white;
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            background: transparent;
+            color: #666;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .tab-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 40px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-header h2 {
+            color: #333;
+            font-size: 24px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+            padding: 8px 12px;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: none;
+        }
+
+        .form-section.show {
+            display: block;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .item-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .item-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+
+        .item-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+
+        .item-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .item-details {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .badge-planning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-ongoing {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .badge-completed {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .badge-pending {
+            background: #ffe5d0;
+            color: #cc5500;
+        }
+
+        .badge-progress, .badge-in-progress {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .badge-high {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .badge-medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-low {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table th {
+            background: #f8f9fa;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #555;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #666;
+        }
+
+        table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .report-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .report-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .report-card h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .report-item:last-child {
+            border-bottom: none;
+        }
+
+        .report-item span:first-child {
+            color: #666;
+        }
+
+        .report-item span:last-child {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Sistem Manajemen Ormawa</h1>
+            <p>Kelola kegiatan organisasi mahasiswa dengan mudah dan efisien</p>
+        </div>
+
+        <!-- Alert Box -->
+        <div class="alert-box" id="alertBox">
+            <h3>⚠️ Pengingat Penting</h3>
+            <div id="alertContent"></div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+            <button class="tab-btn" onclick="switchTab('programs')">📅 Program Kerja</button>
+            <button class="tab-btn" onclick="switchTab('members')">👥 Anggota</button>
+            <button class="tab-btn" onclick="switchTab('tasks')">✅ Tugas</button>
+            <button class="tab-btn" onclick="switchTab('reports')">📄 Laporan</button>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="content active" id="dashboard">
+            <h2 style="margin-bottom: 25px; color: #333;">Dashboard Overview</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Program</h3>
+                    <div class="number" id="totalPrograms">0</div>
+                    <p id="ongoingPrograms">0 sedang berjalan</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Anggota</h3>
+                    <div class="number" id="totalMembers">0</div>
+                    <p id="totalDivisions">0 divisi aktif</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Tugas Pending</h3>
+                    <div class="number" id="pendingTasks">0</div>
+                    <p id="completedTasks">0 tugas selesai</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Programs Content -->
+        <div class="content" id="programs">
+            <div class="section-header">
+                <h2>Program Kerja</h2>
+                <button class="btn btn-primary" onclick="toggleForm('programForm')">+ Tambah Program</button>
+            </div>
+
+            <div class="form-section" id="programForm">
+                <h3 style="margin-bottom: 20px; color: #333;">Tambah Program Baru</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Program *</label>
+                        <input type="text" id="programName" placeholder="Contoh: Seminar Nasional">
+                    </div>
+                    <div class="form-group">
+                        <label>Anggaran</label>
+                        <input type="text" id="programBudget" placeholder="Contoh: Rp 5.000.000">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Mulai *</label>
+                        <input type="date" id="programStart">
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal Selesai *</label>
+                        <input type="date" id="programEnd">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Deskripsi</label>
+                        <textarea id="programDesc" rows="3" placeholder="Deskripsi singkat program..."></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="addProgram()">💾 Simpan</button>
+                    <button class="btn btn-secondary" onclick="toggleForm('programForm')">✖ Batal</button>
+                </div>
+            </div>
+
+            <div class="item-list" id="programList"></div>
+        </div>
+
+        <!-- Members Content -->
+        <div class="content" id="members">
+            <div class="section-header">
+                <h2>Anggota & Panitia</h2>
+                <button class="btn btn-primary" onclick="toggleForm('memberForm')">+ Tambah Anggota</button>
+            </div>
+
+            <div class="form-section" id="memberForm">
+                <h3 style="margin-bottom: 20px; color: #333;">Tambah Anggota Baru</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Lengkap *</label>
+                        <input type="text" id="memberName" placeholder="Contoh: Ahmad Maulana">
+                    </div>
+                    <div class="form-group">
+                        <label>NIM *</label>
+                        <input type="text" id="memberNim" placeholder="Contoh: 123456789">
+                    </div>
+                    <div class="form-group">
+                        <label>Jabatan *</label>
+                        <input type="text" id="memberPosition" placeholder="Contoh: Ketua Divisi">
+                    </div>
+                    <div class="form-group">
+                        <label>Divisi *</label>
+                        <input type="text" id="memberDivision" placeholder="Contoh: Acara">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Kontak (HP/Email)</label>
+                        <input type="text" id="memberContact" placeholder="Contoh: 08123456789 / email@example.com">
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="addMember()">💾 Simpan</button>
+                    <button class="btn btn-secondary" onclick="toggleForm('memberForm')">✖ Batal</button>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>NIM</th>
+                        <th>Jabatan</th>
+                        <th>Divisi</th>
+                        <th>Kontak</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="memberTable"></tbody>
+            </table>
+        </div>
+
+        <!-- Tasks Content -->
+        <div class="content" id="tasks">
+            <div class="section-header">
+                <h2>Tugas & Pembagian Kerja</h2>
+                <button class="btn btn-primary" onclick="toggleForm('taskForm')">+ Tambah Tugas</button>
+            </div>
+
+            <div class="form-section" id="taskForm">
+                <h3 style="margin-bottom: 20px; color: #333;">Tambah Tugas Baru</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Program *</label>
+                        <select id="taskProgram">
+                            <option value="">Pilih Program</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Tugas *</label>
+                        <input type="text" id="taskName" placeholder="Contoh: Membuat proposal">
+                    </div>
+                    <div class="form-group">
+                        <label>Ditugaskan Kepada *</label>
+                        <select id="taskAssigned">
+                            <option value="">Pilih Anggota</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Deadline *</label>
+                        <input type="date" id="taskDeadline">
+                    </div>
+                    <div class="form-group">
+                        <label>Prioritas</label>
+                        <select id="taskPriority">
+                            <option value="low">Rendah</option>
+                            <option value="medium" selected>Sedang</option>
+                            <option value="high">Tinggi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button class="btn btn-primary" onclick="addTask()">💾 Simpan</button>
+                    <button class="btn btn-secondary" onclick="toggleForm('taskForm')">✖ Batal</button>
+                </div>
+            </div>
+
+            <div class="item-list" id="taskList"></div>
+        </div>
+
+        <!-- Reports Content -->
+        <div class="content" id="reports">
+            <h2 style="margin-bottom: 25px; color: #333;">Laporan Kegiatan</h2>
+            
+            <div class="report-grid">
+                <div class="report-card">
+                    <h3>📊 Status Program Kerja</h3>
+                    <div class="report-item">
+                        <span>Perencanaan</span>
+                        <span id="reportPlanning">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span>Sedang Berjalan</span>
+                        <span id="reportOngoing">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span>Selesai</span>
+                        <span id="reportCompleted">0</span>
+                    </div>
+                </div>
+
+                <div class="report-card">
+                    <h3>✅ Status Tugas</h3>
+                    <div class="report-item">
+                        <span>Pending</span>
+                        <span id="reportTaskPending">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span>Dikerjakan</span>
+                        <span id="reportTaskProgress">0</span>
+                    </div>
+                    <div class="report-item">
+                        <span>Selesai</span>
+                        <span id="reportTaskCompleted">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <h3>👥 Pembagian Anggota per Divisi</h3>
+                <div id="divisionReport"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage
+        let programs = [];
+        let members = [];
+        let tasks = [];
+
+        // Load data from localStorage
+        function loadData() {
+            const savedPrograms = localStorage.getItem('programs');
+            const savedMembers = localStorage.getItem('members');
+            const savedTasks = localStorage.getItem('tasks');
+
+            if (savedPrograms) programs = JSON.parse(savedPrograms);
+            if (savedMembers) members = JSON.parse(savedMembers);
+            if (savedTasks) tasks = JSON.parse(savedTasks);
+
+            renderAll();
+        }
+
+        // Save data to localStorage
+        function saveData() {
+            localStorage.setItem('programs', JSON.stringify(programs));
+            localStorage.setItem('members', JSON.stringify(members));
+            localStorage.setItem('tasks', JSON.stringify(tasks));
+        }
+
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all contents
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+
+            // Show selected content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Find and activate the clicked button
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('onclick').includes(tabName)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Update task and program selects when switching to tasks tab
+            if (tabName === 'tasks') {
+                updateTaskSelects();
+            }
+        }
+
+        // Toggle Form
+        function toggleForm(formId) {
+            const form = document.getElementById(formId);
+            form.classList.toggle('show');
+        }
+
+        // Add Program
+        function addProgram() {
+            const name = document.getElementById('programName').value;
+            const budget = document.getElementById('programBudget').value;
+            const startDate = document.getElementById('programStart').value;
+            const endDate = document.getElementById('programEnd').value;
+            const description = document.getElementById('programDesc').value;
+
+            if (!name || !startDate || !endDate) {
+                alert('Mohon isi semua field yang wajib!');
+                return;
+            }
+
+            const program = {
+                id: Date.now(),
+                name,
+                budget,
+                startDate,
+                endDate,
+                description,
+                status: 'planning'
+            };
+
+            programs.push(program);
+            saveData();
+            renderPrograms();
+            updateDashboard();
+            checkReminders();
+
+            // Clear form
+            document.getElementById('programName').value = '';
+            document.getElementById('programBudget').value = '';
+            document.getElementById('programStart').value = '';
+            document.getElementById('programEnd').value = '';
+            document.getElementById('programDesc').value = '';
+            toggleForm('programForm');
+        }
+
+        // Render Programs
+        function renderPrograms() {
+            const list = document.getElementById('programList');
+            
+            if (programs.length === 0) {
+                list.innerHTML = '<div class="empty-state">Belum ada program kerja. Tambahkan program pertama!</div>';
+                return;
+            }
+
+            list.innerHTML = programs.map(p => `
+                <div class="item-card">
+                    <div class="item-header">
+                        <div style="flex: 1;">
+                            <div class="item-title">${p.name}</div>
+                            <div class="item-details">
+                                ${p.description || 'Tidak ada deskripsi'}
+                            </div>
+                            <div class="item-details" style="margin-top: 10px;">
+                                📅 ${p.startDate} - ${p.endDate}
+                                ${p.budget ? `<br>💰 ${p.budget}` : ''}
+                            </div>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <select onchange="updateProgramStatus(${p.id}, this.value)" 
+                                    class="badge badge-${p.status}" style="cursor: pointer; border: none;">
+                                <option value="planning" ${p.status === 'planning' ? 'selected' : ''}>Perencanaan</option>
+                                <option value="ongoing" ${p.status === 'ongoing' ? 'selected' : ''}>Berjalan</option>
+                                <option value="completed" ${p.status === 'completed' ? 'selected' : ''}>Selesai</option>
+                            </select>
+                            <button class="btn btn-danger" onclick="deleteProgram(${p.id})">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Update Program Status
+        function updateProgramStatus(id, status) {
+            const program = programs.find(p => p.id === id);
+            if (program) {
+                program.status = status;
+                saveData();
+                renderPrograms();
+                updateDashboard();
+                updateReports();
+            }
+        }
+
+        // Delete Program
+        function deleteProgram(id) {
+            if (confirm('Yakin ingin menghapus program ini?')) {
+                programs = programs.filter(p => p.id !== id);
+                saveData();
+                renderPrograms();
+                updateDashboard();
+                updateReports();
+            }
+        }
+
+        // Add Member
+        function addMember() {
+            const name = document.getElementById('memberName').value;
+            const nim = document.getElementById('memberNim').value;
+            const position = document.getElementById('memberPosition').value;
+            const division = document.getElementById('memberDivision').value;
+            const contact = document.getElementById('memberContact').value;
+
+            if (!name || !nim || !position || !division) {
+                alert('Mohon isi semua field yang wajib!');
+                return;
+            }
+
+            const member = {
+                id: Date.now(),
+                name,
+                nim,
+                position,
+                division,
+                contact
+            };
+
+            members.push(member);
+            saveData();
+            renderMembers();
+            updateDashboard();
+            updateReports();
+
+            // Clear form
+            document.getElementById('memberName').value = '';
+            document.getElementById('memberNim').value = '';
+            document.getElementById('memberPosition').value = '';
+            document.getElementById('memberDivision').value = '';
+            document.getElementById('memberContact').value = '';
+            toggleForm('memberForm');
+        }
+
+        // Render Members
+        function renderMembers() {
+            const table = document.getElementById('memberTable');
+            
+            if (members.length === 0) {
+                table.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 40px;">Belum ada anggota terdaftar</td></tr>';
+                return;
+            }
+
+            table.innerHTML = members.map(m => `
+                <tr>
+                    <td><strong>${m.name}</strong></td>
+                    <td>${m.nim}</td>
+                    <td>${m.position}</td>
+                    <td><span class="badge badge-ongoing">${m.division}</span></td>
+                    <td>${m.contact || '-'}</td>
+                    <td>
+                        <button class="btn btn-danger" onclick="deleteMember(${m.id})">🗑️</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Delete Member
+        function deleteMember(id) {
+            if (confirm('Yakin ingin menghapus anggota ini?')) {
+                members = members.filter(m => m.id !== id);
+                saveData();
+                renderMembers();
+                updateDashboard();
+                updateReports();
+            }
+        }
+
+        // Update Task Selects
+        function updateTaskSelects() {
+            const programSelect = document.getElementById('taskProgram');
+            const assignedSelect = document.getElementById('taskAssigned');
+
+            programSelect.innerHTML = '<option value="">Pilih Program</option>' +
+                programs.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+
+            assignedSelect.innerHTML = '<option value="">Pilih Anggota</option>' +
+                members.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+        }
+
+        // Add Task
+        function addTask() {
+            const programId = document.getElementById('taskProgram').value;
+            const taskName = document.getElementById('taskName').value;
+            const assignedTo = document.getElementById('taskAssigned').value;
+            const deadline = document.getElementById('taskDeadline').value;
+            const priority = document.getElementById('taskPriority').value;
+
+            if (!programId || !taskName || !assignedTo || !deadline) {
+                alert('Mohon isi semua field yang wajib!');
+                return;
+            }
+
+            const task = {
+                id: Date.now(),
+                programId,
+                taskName,
+                assignedTo,
+                deadline,
+                priority,
+                status: 'pending'
+            };
+
+            tasks.push(task);
+            saveData();
+            renderTasks();
+            updateDashboard();
+            updateReports();
+            checkReminders();
+
+            // Clear form
+            document.getElementById('taskProgram').value = '';
+            document.getElementById('taskName').value = '';
+            document.getElementById('taskAssigned').value = '';
+            document.getElementById('taskDeadline').value = '';
+            document.getElementById('taskPriority').value = 'medium';
+            toggleForm('taskForm');
+        }
+
+        // Render Tasks
+        function renderTasks() {
+            const list = document.getElementById('taskList');
+            
+            if (tasks.length === 0) {
+                list.innerHTML = '<div class="empty-state">Belum ada tugas. Tambahkan tugas pertama!</div>';
+                return;
+            }
+
+            list.innerHTML = tasks.map(t => {
+                const program = programs.find(p => p.id == t.programId);
+                const priorityLabel = t.priority === 'high' ? '🔥 Tinggi' : 
+                                     t.priority === 'medium' ? '⚡ Sedang' : '✓ Rendah';
+                
+                return `
+                    <div class="item-card">
+                        <div class="item-header">
+                            <div style="flex: 1;">
+                                <div class="item-title">
+                                    ${t.taskName}
+                                    <span class="badge badge-${t.priority}">${priorityLabel}</span>
+                                </div>
+                                <div class="item-details" style="margin-top: 10px;">
+                                    📋 Program: <strong>${program ? program.name : 'Tidak ada'}</strong><br>
+                                    👤 Ditugaskan: <strong>${t.assignedTo}</strong><br>
+                                    📅 Deadline: <strong>${t.deadline}</strong>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <select onchange="updateTaskStatus(${t.id}, this.value)" 
+                                        class="badge badge-${t.status === 'pending' ? 'pending' : t.status === 'in-progress' ? 'progress' : 'completed'}" 
+                                        style="cursor: pointer; border: none;">
+                                    <option value="pending" ${t.status === 'pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="in-progress" ${t.status === 'in-progress' ? 'selected' : ''}>Dikerjakan</option>
+                                    <option value="completed" ${t.status === 'completed' ? 'selected' : ''}>Selesai</option>
+                                </select>
+                                <button class="btn btn-danger" onclick="deleteTask(${t.id})">🗑️</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Update Task Status
+        function updateTaskStatus(id, status) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.status = status;
+                saveData();
+                renderTasks();
+                updateDashboard();
+                updateReports();
+                checkReminders();
+            }
+        }
+
+        // Delete Task
+        function deleteTask(id) {
+            if (confirm('Yakin ingin menghapus tugas ini?')) {
+                tasks = tasks.filter(t => t.id !== id);
+                saveData();
+                renderTasks();
+                updateDashboard();
+                updateReports();
+            }
+        }
+
+        // Update Dashboard
+        function updateDashboard() {
+            document.getElementById('totalPrograms').textContent = programs.length;
+            document.getElementById('ongoingPrograms').textContent = 
+                programs.filter(p => p.status === 'ongoing').length + ' sedang berjalan';
+            
+            document.getElementById('totalMembers').textContent = members.length;
+            const divisions = [...new Set(members.map(m => m.division))].filter(d => d);
+            document.getElementById('totalDivisions').textContent = divisions.length + ' divisi aktif';
+            
+            document.getElementById('pendingTasks').textContent = 
+                tasks.filter(t => t.status === 'pending').length;
+            document.getElementById('completedTasks').textContent = 
+                tasks.filter(t => t.status === 'completed').length + ' tugas selesai';
+        }
+
+        // Update Reports
+        function updateReports() {
+            // Program status
+            document.getElementById('reportPlanning').textContent = 
+                programs.filter(p => p.status === 'planning').length;
+            document.getElementById('reportOngoing').textContent = 
+                programs.filter(p => p.status === 'ongoing').length;
+            document.getElementById('reportCompleted').textContent = 
+                programs.filter(p => p.status === 'completed').length;
+
+            // Task status
+            document.getElementById('reportTaskPending').textContent = 
+                tasks.filter(t => t.status === 'pending').length;
+            document.getElementById('reportTaskProgress').textContent = 
+                tasks.filter(t => t.status === 'in-progress').length;
+            document.getElementById('reportTaskCompleted').textContent = 
+                tasks.filter(t => t.status === 'completed').length;
+
+            // Division report
+            const divisions = [...new Set(members.map(m => m.division))].filter(d => d);
+            const divisionReport = document.getElementById('divisionReport');
+            
+            if (divisions.length === 0) {
+                divisionReport.innerHTML = '<div class="report-item"><span>Belum ada divisi</span></div>';
+            } else {
+                divisionReport.innerHTML = divisions.map(div => {
+                    const count = members.filter(m => m.division === div).length;
+                    return `
+                        <div class="report-item">
+                            <span>${div}</span>
+                            <span>${count} anggota</span>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // Check Reminders
+        function checkReminders() {
+            const today = new Date();
+            const reminders = [];
+
+            // Check programs
+            programs.forEach(prog => {
+                if (prog.status !== 'completed') {
+                    const startDate = new Date(prog.startDate);
+                    const daysUntil = Math.ceil((startDate - today) / (1000 * 60 * 60 * 24));
+                    
+                    if (daysUntil <= 7 && daysUntil >= 0) {
+                        reminders.push(`Program "${prog.name}" akan dimulai dalam ${daysUntil} hari`);
+                    }
+                }
+            });
+
+            // Check tasks
+            tasks.forEach(task => {
+                if (task.status !== 'completed') {
+                    const deadline = new Date(task.deadline);
+                    const daysUntil = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+                    
+                    if (daysUntil <= 3 && daysUntil >= 0) {
+                        reminders.push(`Deadline tugas "${task.taskName}" dalam ${daysUntil} hari`);
+                    }
+                }
+            });
+
+            // Show/hide alert box
+            const alertBox = document.getElementById('alertBox');
+            const alertContent = document.getElementById('alertContent');
+            
+            if (reminders.length > 0) {
+                alertContent.innerHTML = reminders.slice(0, 3).map(r => `<p>• ${r}</p>`).join('');
+                alertBox.classList.add('show');
+            } else {
+                alertBox.classList.remove('show');
+            }
+        }
+
+        // Render All
+        function renderAll() {
+            renderPrograms();
+            renderMembers();
+            renderTasks();
+            updateDashboard();
+            updateReports();
+            checkReminders();
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            loadData();
+        };
+    </script>
+</body>
+</html>
